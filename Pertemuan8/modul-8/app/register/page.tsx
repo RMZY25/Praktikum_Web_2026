@@ -1,8 +1,8 @@
-// File: src/app/register/page.tsx
+// File: app/register/page.tsx
 "use client";
 
 import { useActionState } from "react";
-import { registerAction } from "@/actions/auth";
+import { registerAction } from "../../src/actions/auth";
 import Link from "next/link";
 
 export default function RegisterPage() {
@@ -43,7 +43,7 @@ export default function RegisterPage() {
               type="text"
               id="nim"
               name="nim"
-              placeholder="Contoh: 2406001"
+              placeholder="Contoh: 2306001"
               className="w-full px-3 py-2 border border-slate-300 rounded-lg text-slate-800"
             />
           </div>
@@ -71,7 +71,7 @@ export default function RegisterPage() {
               id="password"
               name="password"
               required
-              placeholder="••••••••"
+              placeholder="••••••"
               className="w-full px-3 py-2 border border-slate-300 rounded-lg text-slate-800"
             />
           </div>

@@ -1,8 +1,8 @@
-// File: src/app/login/page.tsx
+// File: app/login/page.tsx
 "use client";
 
 import { useActionState } from "react";
-import { loginAction } from "@/actions/auth";
+import { loginAction } from "../../src/actions/auth";
 import Link from "next/link";
 
 export default function LoginPage() {
@@ -12,7 +12,9 @@ export default function LoginPage() {
     <main className="min-h-screen flex items-center justify-center bg-slate-100 p-4">
       <div className="w-full max-w-md bg-white rounded-xl shadow-md border border-slate-200 p-8">
         <h1 className="text-2xl font-bold text-slate-800 mb-2">Login Sistem</h1>
-        <p className="text-sm text-slate-500 mb-6">Masuk untuk mengakses Dashboard terproteksi.</p>
+        <p className="text-sm text-slate-500 mb-6">
+          Masuk untuk mengakses Dashboard terproteksi.
+        </p>
 
         {state?.error && (
           <div className="mb-4 p-3 rounded-lg bg-red-50 border border-red-200 text-red-600 text-sm font-medium">
@@ -44,7 +46,7 @@ export default function LoginPage() {
               id="password"
               name="password"
               required
-              placeholder="••••••••"
+              placeholder="••••••"
               className="w-full px-3 py-2 border border-slate-300 rounded-lg text-slate-800"
             />
           </div>
@@ -67,7 +69,7 @@ export default function LoginPage() {
           </p>
           <p>
             <Link href="/" className="text-slate-500 hover:underline">
-              ← Kembali ke Beranda
+              &larr; Kembali ke Beranda
             </Link>
           </p>
         </div>

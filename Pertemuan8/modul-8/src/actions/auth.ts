@@ -1,7 +1,7 @@
 // File: src/actions/auth.ts
 "use server";
 
-import { prisma } from "@/lib/prisma";
+import { prisma } from "../lib/prisma";
 import bcrypt from "bcryptjs";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
@@ -10,9 +10,9 @@ export async function registerAction(
   prevState: { error?: string } | undefined,
   formData: FormData
 ) {
-  const name = (formData.get("name") as string)?.trim();
-  const nim = (formData.get("nim") as string)?.trim();
-  const email = (formData.get("email") as string)?.trim();
+  const name = formData.get("name") as string;
+  const nim = (formData.get("nim") as string) || null;
+  const email = formData.get("email") as string;
   const password = formData.get("password") as string;
 
   if (!name || !email || !password) {
@@ -33,10 +33,10 @@ export async function registerAction(
   await prisma.user.create({
     data: {
       name,
-      nim: nim || null,
       email,
       password: hashedPassword,
-    },
+      ...(nim ? { nim } : {}),
+    } as Parameters<typeof prisma.user.create>[0]["data"],
   });
 
   redirect("/login");
@@ -46,7 +46,7 @@ export async function loginAction(
   prevState: { error?: string } | undefined,
   formData: FormData
 ) {
-  const email = (formData.get("email") as string)?.trim();
+  const email = formData.get("email") as string;
   const password = formData.get("password") as string;
 
   if (!email || !password) {
@@ -63,10 +63,12 @@ export async function loginAction(
     return { error: "Password yang Anda masukkan salah!" };
   }
 
+  const userWithNim = user as typeof user & { nim?: string | null };
+
   const sessionPayload = JSON.stringify({
     id: user.id,
     name: user.name,
-    nim: user.nim ?? "-",
+    nim: userWithNim.nim ?? null,
     email: user.email,
     role: user.role,
     loginAt: new Date().toISOString(),
